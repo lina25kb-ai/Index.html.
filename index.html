@@ -1,0 +1,118 @@
+import React, { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { motion } from "framer-motion";
+
+export default function MentalGlowUpApp() {
+  const [goals, setGoals] = useState([]);
+  const [newGoal, setNewGoal] = useState("");
+  const [journal, setJournal] = useState("");
+  const [affirmation, setAffirmation] = useState("");
+
+  const addGoal = () => {
+    if (newGoal.trim() === "") return;
+    setGoals([...goals, { text: newGoal, completed: false }]);
+    setNewGoal("");
+  };
+
+  const toggleGoal = (index) => {
+    const updated = [...goals];
+    updated[index].completed = !updated[index].completed;
+    setGoals(updated);
+  };
+
+  const generateAffirmation = () => {
+    const affirmations = [
+      "Soy disciplinado/a y constante.",
+      "Cada día mejoro un 1%.",
+      "Mi mente es fuerte y resiliente.",
+      "Tengo claridad y enfoque.",
+      "Estoy construyendo mi mejor versión."
+    ];
+    const random = Math.floor(Math.random() * affirmations.length);
+    setAffirmation(affirmations[random]);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-100 to-pink-100 p-6">
+      <motion.h1
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="text-4xl font-bold text-center mb-8"
+      >
+        ✨ Mental Glow Up ✨
+      </motion.h1>
+
+      <div className="grid md:grid-cols-3 gap-6">
+        {/* Goals Section */}
+        <Card className="rounded-2xl shadow-lg">
+          <CardContent className="p-6">
+            <h2 className="text-xl font-semibold mb-4">🎯 Metas</h2>
+            <div className="flex gap-2 mb-4">
+              <Input
+                value={newGoal}
+                onChange={(e) => setNewGoal(e.target.value)}
+                placeholder="Nueva meta..."
+              />
+              <Button onClick={addGoal}>Añadir</Button>
+            </div>
+            <ul className="space-y-2">
+              {goals.map((goal, index) => (
+                <li
+                  key={index}
+                  onClick={() => toggleGoal(index)}
+                  className={`cursor-pointer p-2 rounded-xl transition ${
+                    goal.completed
+                      ? "line-through bg-green-100"
+                      : "bg-white"
+                  }`}
+                >
+                  {goal.text}
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+
+        {/* Journal Section */}
+        <Card className="rounded-2xl shadow-lg">
+          <CardContent className="p-6">
+            <h2 className="text-xl font-semibold mb-4">📓 Diario</h2>
+            <Textarea
+              value={journal}
+              onChange={(e) => setJournal(e.target.value)}
+              placeholder="Escribe tus pensamientos..."
+              className="min-h-[200px]"
+            />
+          </CardContent>
+        </Card>
+
+        {/* Affirmations Section */}
+        <Card className="rounded-2xl shadow-lg">
+          <CardContent className="p-6 flex flex-col items-center justify-between h-full">
+            <div>
+              <h2 className="text-xl font-semibold mb-4">💭 Afirmaciones</h2>
+              <p className="text-center text-lg font-medium min-h-[60px]">
+                {affirmation}
+              </p>
+            </div>
+            <Button className="mt-6" onClick={generateAffirmation}>
+              Generar afirmación
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+
+      <motion.footer
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5 }}
+        className="text-center mt-10 text-sm text-gray-600"
+      >
+        Construye disciplina. Mejora tu mentalidad. Evoluciona cada día.
+      </motion.footer>
+    </div>
+  );
+}
